@@ -11,5 +11,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "I have put vanilla ice cream on my Indomie 137 times, because the hot salty noodles melt it into a sauce, and I call it dinner while my mother calls it a cry for help.";
 
+if (ENTRY.length < 1 || ENTRY.length > 200) {
+  throw new Error(`entry length ${ENTRY.length} outside the 1-200 gate`);
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
+console.log(`wrote /output/entry.txt (${ENTRY.length} chars)`);
